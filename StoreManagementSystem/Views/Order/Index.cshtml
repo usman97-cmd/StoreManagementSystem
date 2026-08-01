@@ -1,0 +1,138 @@
+﻿@model List<StoreManagementSystem.Models.Order>
+
+<div class="card">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            Order List
+        </h3>
+
+        <div class="card-tools">
+
+            <a asp-action="Create"
+               class="btn btn-primary btn-sm">
+
+                <i class="fas fa-plus"></i> Add Order
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Order ID</th>
+
+                    <th>Customer</th>
+
+                    <th>Order Date</th>
+
+                    <th>Status</th>
+
+                    <th>Total Amount</th>
+
+                    <th width="180">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.OrderID</td>
+
+                            <td>@item.Customer.CustomerName</td>
+
+                            <td>@item.OrderDate.ToString("dd-MM-yyyy")</td>
+
+                            <td>
+
+                                @if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning">
+                                        Pending
+                                    </span>
+                                }
+                                else if (item.Status == "Processing")
+                                {
+                                    <span class="badge bg-primary">
+                                        Processing
+                                    </span>
+                                }
+                                else if (item.Status == "Completed")
+                                {
+                                    <span class="badge bg-success">
+                                        Completed
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Cancelled
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+                                Rs. @item.TotalAmount
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.OrderID"
+                                   class="btn btn-primary btn-sm me-2">
+
+                                    <i class="fas fa-edit"></i> Edit
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.OrderID"
+                                   class="btn btn-danger btn-sm">
+
+                                    <i class="fas fa-trash"></i> Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="6"
+                            class="text-center text-muted">
+
+                            No Orders Found
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

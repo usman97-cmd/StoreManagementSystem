@@ -1,0 +1,108 @@
+﻿@model List<StoreManagementSystem.Models.Customer>
+
+<div class="card">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            Customer List
+        </h3>
+
+        <div class="card-tools">
+
+            <a asp-action="Create"
+               class="btn btn-primary btn-sm">
+
+                <i class="fas fa-plus"></i> Add Customer
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Customer Name</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>Address</th>
+
+                    <th width="180">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.CustomerID</td>
+
+                            <td>@item.CustomerName</td>
+
+                            <td>@item.Email</td>
+
+                            <td>@item.Phone</td>
+
+                            <td>@item.Address</td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.CustomerID"
+                                   class="btn btn-primary btn-sm me-2">
+
+                                    <i class="fas fa-edit"></i> Edit
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.CustomerID"
+                                   class="btn btn-danger btn-sm">
+
+                                    <i class="fas fa-trash"></i> Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="6" class="text-center text-muted">
+
+                            No Customers Found
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

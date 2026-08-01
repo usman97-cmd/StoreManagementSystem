@@ -1,0 +1,113 @@
+﻿<!--begin::Sidebar-->
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+
+    <!-- Sidebar Brand -->
+    <div class="sidebar-brand">
+        <a asp-controller="Home" asp-action="Index" class="brand-link">
+
+            <img src="/assets/img/AdminLTELogo.png"
+                 alt="Store Management"
+                 class="brand-image opacity-75 shadow">
+
+            <span class="brand-text fw-semibold">
+                Store MS
+            </span>
+
+        </a>
+    </div>
+
+    <!-- Sidebar Wrapper -->
+    <div class="sidebar-wrapper">
+
+        <nav class="mt-2">
+
+            <ul class="nav nav-pills nav-sidebar flex-column"
+                data-lte-toggle="treeview"
+                role="menu"
+                data-accordion="false">
+
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="nav-link">
+
+                        <i class="nav-icon fas fa-gauge-high"></i>
+
+                        <p>Dashboard</p>
+
+                    </a>
+                </li>
+
+                <!-- Categories -->
+                <li class="nav-item">
+                    <a asp-controller="Category"
+                       asp-action="Index"
+                       class="nav-link">
+
+                        <i class="nav-icon fas fa-tags"></i>
+
+                        <p>Categories</p>
+
+                    </a>
+                </li>
+
+                <!-- Products -->
+                <li class="nav-item">
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="nav-link">
+
+                        <i class="nav-icon fas fa-box-open"></i>
+
+                        <p>Products</p>
+
+                    </a>
+                </li>
+
+                <!-- Customers -->
+                <li class="nav-item">
+                    <a asp-controller="Customer"
+                       asp-action="Index"
+                       class="nav-link">
+
+                        <i class="nav-icon fas fa-user-friends"></i>
+
+                        <p>Customers</p>
+
+                    </a>
+                </li>
+
+                <!-- Orders -->
+                <li class="nav-item">
+                    <a asp-controller="Order"
+                       asp-action="Index"
+                       class="nav-link">
+
+                        <i class="nav-icon fas fa-cart-shopping"></i>
+
+                        <p>Orders</p>
+
+                    </a>
+                </li>
+                <!-- Orders -->
+                <li class="nav-item">
+                    <a asp-controller="OrderDetail"
+                       asp-action="Index"
+                       class="nav-link">
+
+                        <i class="nav-icon fas fa-cart-shopping"></i>
+
+                        <p>Order Details</p>
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+
+</aside>
+<!--end::Sidebar-->

@@ -1,0 +1,204 @@
+﻿@model StoreManagementSystem.Models.OrderDetail
+
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card card-primary shadow">
+
+                <div class="card-header">
+                    <h3 class="card-title">
+                        Edit Order Detail
+                    </h3>
+                </div>
+
+             <form>
+
+                        <input asp-for="OrderDetailID" type="hidden" />
+
+                        <div class="card-body">
+
+                          <div class="mb-3">
+
+                            <label>Order</label>
+
+                            <select asp-for="OrderID"
+                                    asp-items="ViewBag.Orders"
+                                    class="form-control">
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Product</label>
+
+                            <select asp-for="ProductID"
+                                    id="ProductID"
+                                    asp-items="ViewBag.Products"
+                                    class="form-control">
+                            </select>
+
+                        </div>
+                         <div class="mb-3">
+                            <label>Available Stock</label>
+                            <input id="Stock" class="form-control" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Description</label>
+                            <input id="Description" class="form-control" readonly />
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Quantity</label>
+
+                            <input asp-for="Quantity"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Price</label>
+
+                            <input asp-for="Price"
+                                   class="form-control" />
+
+                        </div>
+
+                      </div>
+
+                           <div class="card-footer d-flex justify-content-between">
+
+                             <a asp-action="Index"
+                             class="btn btn-secondary">
+                             Back
+                             </a>
+
+                              <button type="submit"
+                                id="submit"
+                                class="btn btn-primary">
+                                 Update Order Detail
+                             </button>
+
+                          </div>
+
+                   </form>
+                  @section Scripts{
+
+                 <script>
+
+                          let productDropdown = document.getElementById("ProductID");
+                          let priceTextbox = document.getElementById("Price");
+                          let stockTextbox = document.getElementById("Stock");
+                          let DescriptionBox = document.getElementById("Description");
+
+
+                        function loadProduct() {
+
+                        let productId = productDropdown.value;
+
+                        if (productId == "") {
+
+                        priceTextbox.value = "";
+                        stockTextbox.value = "";
+                        DescriptionBox.value = "";
+
+                        return;
+                      }
+
+                       fetch("/OrderDetail/GetProduct?id=" + productId)
+
+                      .then(response => response.json())
+
+                      .then(data => {
+
+                      priceTextbox.value = data.price;
+                      stockTextbox.value = data.quantity;
+                      DescriptionBox.value = data.description;
+
+                      })
+
+                     .catch(error => {
+
+                     console.log(error);
+
+                     });
+
+                  }
+
+
+                 loadProduct();
+                 productDropdown.addEventListener("change", loadProduct);
+
+
+                let btnsave = document.getElementById("submit");
+                let Order = document.getElementById("OrderID");
+                let ProductID = document.getElementById("ProductID");
+                let Quantity = document.getElementById("Quantity");
+                let Price = document.getElementById("Price");
+                let orderDetailId = document.getElementById("OrderDetailID");
+
+                btnsave.addEventListener("click", function (event) {
+
+               event.preventDefault();
+
+               let orderDetail = {
+
+               OrderDetailID: orderDetailId.value,
+
+               OrderID: Order.value,
+
+               ProductID: ProductID.value,
+
+               Quantity: Quantity.value,
+
+               Price: Price.value
+
+               };
+
+               fetch("/OrderDetail/Edit", {
+
+               method: "PUT",
+
+              headers: {
+                  "Content-Type": "application/json"
+             },
+
+              body: JSON.stringify(orderDetail)
+
+              })
+
+              .then(response => response.json())
+
+              .then(data => {
+
+              alert(data.message);
+
+              window.location.href = "/OrderDetail";
+
+              })
+
+              .catch(error => {
+
+              console.log(error);
+
+              });
+
+              });
+
+             </script>
+
+                 }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

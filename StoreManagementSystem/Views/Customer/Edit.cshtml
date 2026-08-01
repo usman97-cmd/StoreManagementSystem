@@ -1,0 +1,93 @@
+﻿@model StoreManagementSystem.Models.Customer
+
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card card-primary shadow">
+
+                <div class="card-header">
+                    <h3 class="card-title">
+                        Edit Customer
+                    </h3>
+                </div>
+
+                <form asp-action="Edit" method="post">
+
+                    <input asp-for="CustomerID" type="hidden" />
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label>Customer Name</label>
+
+                            <input asp-for="CustomerName"
+                                   class="form-control"
+                                   placeholder="Enter Customer Name" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Email</label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control"
+                                   placeholder="Enter Email Address" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Phone</label>
+
+                            <input asp-for="Phone"
+                                   class="form-control"
+                                   placeholder="Enter Phone Number" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Address</label>
+
+                            <textarea asp-for="Address"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Enter Address"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between">
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+
+                            <i class="fas fa-arrow-left"></i> Back
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            <i class="fas fa-save"></i> Update Customer
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,103 @@
+﻿@model StoreManagementSystem.Models.Order
+
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card card-primary shadow">
+
+                <div class="card-header">
+
+                    <h3 class="card-title">
+                        Edit Order
+                    </h3>
+
+                </div>
+
+                <form asp-action="Edit" method="post">
+
+                    <input asp-for="OrderID" type="hidden" />
+
+                    <div class="card-body">
+
+                        <div class="mb-3">
+
+                            <label>Order Date</label>
+
+                            <input asp-for="OrderDate"
+                                   type="date"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Customer</label>
+
+                            <select asp-for="CustomerID"
+                                    asp-items="ViewBag.Customers"
+                                    class="form-control">
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Status</label>
+
+                            <select asp-for="Status"
+                                    class="form-control">
+
+                                <option value="Pending">Pending</option>
+
+                                <option value="Processing">Processing</option>
+
+                                <option value="Completed">Completed</option>
+
+                                <option value="Cancelled">Cancelled</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label>Total Amount</label>
+
+                            <input asp-for="TotalAmount"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between">
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+
+                            Back
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Update Order
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,111 @@
+﻿@model List<StoreManagementSystem.Models.OrderDetail>
+
+<div class="card">
+
+    <div class="card-header">
+
+        <h3 class="card-title">
+            Order Detail List
+        </h3>
+
+        <div class="card-tools">
+
+            <a asp-action="Create"
+               class="btn btn-primary btn-sm">
+
+                <i class="fas fa-plus"></i> Add Order Detail
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Order ID</th>
+
+                    <th>Product</th>
+
+                    <th>Quantity</th>
+
+                    <th>Price</th>
+
+                    <th>Total</th>
+
+                    <th width="180">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.Order.OrderID</td>
+
+                            <td>@item.Product.ProductName</td>
+
+                            <td>@item.Quantity</td>
+
+                            <td>Rs. @item.Price</td>
+
+                            <td>
+                                Rs. @(item.Quantity * item.Price)
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.OrderDetailID"
+                                   class="btn btn-primary btn-sm">
+
+                                    <i class="fas fa-edit"></i> Edit
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.OrderDetailID"
+                                   class="btn btn-danger btn-sm">
+
+                                    <i class="fas fa-trash"></i> Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+
+                        <td colspan="6"
+                            class="text-center text-muted">
+
+                            No Order Details Found
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

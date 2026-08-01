@@ -1,0 +1,304 @@
+﻿@model StoreManagementSystem.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="content">
+
+    <div class="container-fluid">
+
+        <!-- Header -->
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1 class="m-0 font-weight-bold">
+                Dashboard
+            </h1>
+
+            <a asp-controller="Customer"
+               asp-action="Create"
+               class="btn btn-primary">
+
+                <i class="fas fa-user-plus mr-2"></i>
+                New Customer
+
+            </a>
+
+        </div>
+
+        <!-- Summary Cards -->
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="small-box bg-info">
+
+                    <div class="inner">
+                        <h3>@Model.TotalCustomers</h3>
+                        <p>Total Customers</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="small-box bg-success">
+
+                    <div class="inner">
+                        <h3>@Model.TotalProducts</h3>
+                        <p>Total Products</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="small-box bg-warning">
+
+                    <div class="inner">
+                        <h3>@Model.TotalOrders</h3>
+                        <p>Total Orders</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="small-box bg-danger">
+
+                    <div class="inner">
+                        <h3>Rs. @Model.TotalRevenue.ToString("N0")</h3>
+                        <p>Total Revenue</p>
+                    </div>
+
+                    <div class="icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sales + Recent Orders -->
+
+        <div class="row mt-3">
+
+            <div class="col-lg-8">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3 class="card-title">
+                            Sales Overview
+                        </h3>
+
+                    </div>
+
+                    <div class="card-body d-flex flex-column justify-content-center align-items-center"
+                         style="height:320px;">
+
+                        <i class="fas fa-chart-line fa-5x text-secondary mb-3"></i>
+
+                        <h4 class="text-muted mb-1">
+                            Sales Analytics
+                        </h4>
+
+                        <p class="text-muted">
+                            Chart will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3 class="card-title">
+                            Recent Orders
+                        </h3>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <ul class="list-group">
+
+                            <li class="list-group-item">Order #1001</li>
+                            <li class="list-group-item">Order #1002</li>
+                            <li class="list-group-item">Order #1003</li>
+                            <li class="list-group-item">Order #1004</li>
+                            <li class="list-group-item">Order #1005</li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Low Stock + Quick Actions -->
+
+        <div class="row mt-3">
+
+            <div class="col-lg-8">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3 class="card-title">
+                            Low Stock Products
+                        </h3>
+
+                    </div>
+
+                    <div class="card-body p-0">
+
+                        <table class="table table-hover table-bordered mb-0">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Mouse</td>
+                                    <td>2</td>
+                                    <td>
+                                        <span class="badge badge-danger">
+                                            Low
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Keyboard</td>
+                                    <td>3</td>
+                                    <td>
+                                        <span class="badge badge-warning">
+                                            Warning
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Monitor</td>
+                                    <td>1</td>
+                                    <td>
+                                        <span class="badge badge-danger">
+                                            Critical
+                                        </span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card">
+
+                    <div class="card-header">
+
+                        <h3 class="card-title">
+                            Quick Actions
+                        </h3>
+
+                    </div>
+
+                    <div class="card-body">
+
+                        <a asp-controller="Customer"
+                           asp-action="Create"
+                           class="btn btn-primary btn-block mb-2">
+
+                            <i class="fas fa-user-plus mr-2"></i>
+                            Add Customer
+
+                        </a>
+
+                        <a asp-controller="Product"
+                           asp-action="Create"
+                           class="btn btn-success btn-block mb-2">
+
+                            <i class="fas fa-box mr-2"></i>
+                            Add Product
+
+                        </a>
+
+                        <a asp-controller="Order"
+                           asp-action="Create"
+                           class="btn btn-warning btn-block mb-2">
+
+                            <i class="fas fa-shopping-cart mr-2"></i>
+                            Create Order
+
+                        </a>
+
+                        <a asp-controller="Category"
+                           asp-action="Create"
+                           class="btn btn-info btn-block">
+
+                            <i class="fas fa-list mr-2"></i>
+                            Add Category
+
+                        </a>
+
+                    </div>
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
